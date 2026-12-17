@@ -61,7 +61,9 @@ Menu items:
 Plugin options: `anchor`, `margin`, `binary`, `rex_bin`, `enabled`, `keys`.
 
 Settings changed from the menu are stored in
-`~/.local/state/rex/amber/leovoon/rex-mouse-follow-focus/state.json`.
+`~/.local/state/rex/amber/leovoon/rex-mouse-follow-focus/state.json`. The daemon
+reads the same file (`--config-file`) and reloads on `SIGUSR1`, so Position and
+Offset changes apply without a restart. Its log is `daemon.log` beside it.
 
 `setup` never starts the daemon, because it also runs on `rex config check`.
 Enable it once with the key; the detached daemon then survives Rex restarts.
@@ -79,7 +81,10 @@ Flags:
 - `--margin N` points from the pane edge for the left/right anchors (default 24)
 - `--session session:...` follow one session only
 - `--rex PATH` use a specific rex binary
-- `--pid-file PATH` single-instance guard
+- `--pid-file PATH` single-instance guard (`flock`, released on shutdown)
+- `--config-file PATH` JSON settings to reload live on `SIGUSR1`
+- `--log-file PATH` bounded log file for a detached daemon
+- `--verbose` log skipped warps and other detail
 
 Stop it with `Ctrl-C` or `pkill rex-mouse-follow-focus`.
 
@@ -99,7 +104,7 @@ It follows every session on the server, so it does not need to be started from
 a Rex pane.
 
 When a layout changes under the same focus (a sidebar opens, a divider moves),
-it waits 300 ms for the layout to settle and re-anchors only if the pointer is
+it waits 200 ms for the layout to settle and re-anchors only if the pointer is
 still in the old pane, so it does not fight a drag or a click in the sidebar.
 
 ## Limits

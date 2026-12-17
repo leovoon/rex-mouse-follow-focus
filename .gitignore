@@ -6,3 +6,6 @@
 # Local Rex state
 /state.json
 /daemon.pid
+
+# Packed context for review
+repomix-output.md
