@@ -1,0 +1,8 @@
+# Build output
+/rex-mouse-follow-focus
+/.build/
+*.o
+
+# Local Rex state
+/state.json
+/daemon.pid
